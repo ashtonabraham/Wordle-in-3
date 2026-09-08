@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Wordle in 3",
+  "version": "1.0.0",
+  "description": "Plays the daily Wordle by reading the board. Never looks up the answer.",
+  "action": {
+    "default_title": "Play this Wordle"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://www.nytimes.com/games/wordle/*",
+    "https://www.nytimes.com/svc/wordle/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.nytimes.com/games/wordle/*"
+      ],
+      "js": [
+        "words.js",
+        "solver.js",
+        "history.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "storage"
+  ]
+}
