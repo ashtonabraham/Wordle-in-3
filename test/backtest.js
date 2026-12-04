@@ -19,7 +19,7 @@ const play=(a)=>{const rows=[];for(let t=0;t<6;t++){const r=S.nextGuess(rows);
 const dist={}; let sum=0,n=0; const fails=[];
 for(let i=start;i<hist.length;i++){
   const [date,ans]=hist[i];
-  S.setUsed(hist.slice(0,i).map(h=>h[1]));      // only the past
+  S.learn(hist.slice(0,i).map(h=>h[1]));        // only the past, weighted as the extension does (content.js)
   globalThis.WORDLE_SEED = parseInt(date.replace(/-/g,""),10);  // rotate opener by date
   const r=play(ans);
   if(r.n===null){fails.push(`${date} ${ans} (${r.err}) ${r.rows.map(x=>x.word).join(">")}`);continue;}
@@ -27,6 +27,7 @@ for(let i=start;i<hist.length;i++){
 }
 const openers=new Set(); 
 console.log(`backtest over the last ${N} real puzzles`);
+console.log("3 or fewer  :", (((dist[1]||0)+(dist[2]||0)+(dist[3]||0))/N*100).toFixed(1)+"%");
 console.log("distribution:", JSON.stringify(Object.fromEntries(Object.entries(dist).sort())));
 console.log("average     :", (sum/n).toFixed(3));
 console.log("worst       :", Math.max(...Object.keys(dist).map(Number)));

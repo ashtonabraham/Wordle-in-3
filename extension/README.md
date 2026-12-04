@@ -26,18 +26,20 @@ toward your normal stats and streak.
 
 ## Performance
 
-Backtested over the last 300 real NYT puzzles, played in date order, each one
-knowing only the answers from earlier dates:
+Backtested over the last 800 real NYT puzzles, played in date order, each one
+knowing only the answers from earlier dates, with the same weighting the
+extension uses (`learn`):
 
 | guesses | games |
 |---------|-------|
-| 2       | 20    |
-| 3       | 191   |
-| 4       | 76    |
-| 5       | 12    |
-| 6       | 1     |
+| 2       | 65    |
+| 3       | 493   |
+| 4       | 218   |
+| 5       | 21    |
+| 6       | 3     |
 
-Average 3.28, worst case 6, nothing unsolved.
+Average 3.255, three or fewer 69.8% of the time, worst case 6, nothing unsolved.
+Run `node test/backtest.js 800` to reproduce.
 
 ## How it picks
 

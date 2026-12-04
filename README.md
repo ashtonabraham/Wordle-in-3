@@ -5,7 +5,7 @@ looks up the answer — the only input it gets is the tile colours on screen.
 
 Backtested over the last 800 real NYT puzzles, played in date order with only
 prior knowledge: **3.26 guesses on average, nothing unsolved.** It finishes in
-three or fewer about 64% of the time.
+three or fewer about 70% of the time.
 
 ## Install
 
